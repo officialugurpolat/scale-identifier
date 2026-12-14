@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guitar scale identifier</title>
-<meta name="claude:search" content="A web app that listens to a guitarist playing and names the scale: A major, A natural minor, A minor blues or A minor pentatonic. Play live into the microphone or upload a recording; the app shows confidence bars and draws the scale pattern on a guitar fretboard. Built for guitar teachers checking students' scale practice, using a Teachable Machine audio model.">
+<meta name="claude:search" content="A web app that listens to a guitarist playing and names the scale: A major, A natural minor, A minor blues or A minor pentatonic. Play live into the microphone or upload a recording; the app shows confidence bars and draws the scale pattern on a guitar fretboard. Built for guitar students practising scales on their own, using a Teachable Machine audio model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ ol{padding-left:1.2em;margin:0}
 <body>
 <header><div class="wrap">
 <h1>Guitar scale identifier</h1>
-<p>Play a scale in A and the AI names it: Major, Natural Minor, Minor Blues or Minor Pentatonic. Made for guitar teachers who want to check what a student is really playing.</p>
+<p>Play a scale in A and the AI tells you which one you played: Major, Natural Minor, Minor Blues or Minor Pentatonic. Practise on your own and check that you are really playing the scale you meant to.</p>
 </div></header>
 
 <main class="wrap">
@@ -88,9 +88,9 @@ ol{padding-left:1.2em;margin:0}
 <section class="card">
   <h2>Practice mode</h2>
   <div class="practice">
-    <label for="target">Ask the student to play</label>
+    <label for="target">I want to practise</label>
     <select id="target"></select>
-    <span id="pmsg" aria-live="polite">Start listening, then play the chosen scale.</span>
+    <span id="pmsg" aria-live="polite">Pick a scale, click Listen live, then play it.</span>
   </div>
 </section>
 
@@ -171,10 +171,10 @@ function practice(top, noise){
   if (!running) return;
   if (!noise && key(labels[top]) === t) { hits++; } else if (!noise) { hits = 0; }
   const m = $("pmsg");
-  if (noise) { m.textContent = "Waiting for the student to play…"; m.className = ""; return; }
-  if (hits >= 3) { m.textContent = "Correct! That is " + SCALES[t].name + "."; m.className = "ok"; }
-  else if (key(labels[top]) === t) { m.textContent = "Sounds like it… keep playing."; m.className = ""; }
-  else { m.textContent = "Not yet: that sounds like " + (SCALES[key(labels[top])]||{name:labels[top]}).name + "."; m.className = ""; }
+  if (noise) { m.textContent = "Waiting for you to play…"; m.className = ""; return; }
+  if (hits >= 3) { m.textContent = "Well done! You played " + SCALES[t].name + "."; m.className = "ok"; }
+  else if (key(labels[top]) === t) { m.textContent = "Sounds right… keep playing."; m.className = ""; }
+  else { m.textContent = "Not quite: that sounds like " + (SCALES[key(labels[top])]||{name:labels[top]}).name + "."; m.className = ""; }
 }
 
 function onResult(r){
